@@ -1684,3 +1684,288 @@
 .boton-accion.boton-analizar:hover:not(:disabled) {
   background: #A61F1F;
 }
+
+/* ========================================
+   AUTENTICACION Y SESION
+======================================== */
+
+.usuario-header {
+  color: #F5F5F5;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.boton-cerrar-sesion {
+  padding: 9px 13px;
+  color: #FFFFFF;
+  background-color: #C62828;
+  border: 1px solid #C62828;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.boton-cerrar-sesion:hover {
+  background-color: #A51F1F;
+  border-color: #A51F1F;
+  transform: translateY(-1px);
+}
+
+.boton-cerrar-sesion:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .usuario-header {
+    font-size: 11px;
+  }
+
+  .boton-cerrar-sesion {
+    font-size: 10px;
+    padding: 8px 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .usuario-header {
+    width: 100%;
+    text-align: center;
+  }
+
+  .boton-cerrar-sesion {
+    margin-top: 5px;
+  }
+}
+
+/* ========================================
+   IDENTIFICACION VISUAL DE USUARIOS
+======================================== */
+
+.usuario-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #F5F5F5;
+  white-space: nowrap;
+}
+
+.nombre-usuario {
+  color: #F5F5F5;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.insignia-rol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  border: 1px solid #C62828;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.insignia-administrador {
+  background-color: #C62828;
+  color: #FFFFFF;
+}
+
+.insignia-cliente {
+  background-color: #202124;
+  color: #F5F5F5;
+}
+
+.insignia-rol-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background-color: #FFFFFF;
+  color: #C62828;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.insignia-rol:hover {
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .usuario-header {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+
+  .nombre-usuario {
+    font-size: 11px;
+  }
+
+  .insignia-rol {
+    font-size: 9px;
+    padding: 6px 9px;
+  }
+}
+
+@media (max-width: 480px) {
+  .usuario-header {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .nombre-usuario {
+    text-align: center;
+  }
+}
+
+/* IDENTIFICACION SIMPLE DE ROLES */
+
+.usuario-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.nombre-usuario {
+  color: #F5F5F5;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.insignia-rol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 76px;
+  padding: 7px 13px;
+  border-radius: 7px;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-align: center;
+}
+
+.insignia-administrador {
+  background-color: #C62828;
+  border: 1px solid #C62828;
+}
+
+.insignia-cliente {
+  background-color: #202124;
+  border: 1px solid #C62828;
+}
+
+@media (max-width: 768px) {
+  .usuario-header {
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+}
+
+@media (max-width: 480px) {
+  .usuario-header {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* IDENTIDAD Y ROL EN EL ENCABEZADO */
+
+.header-identidad {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.rol-header {
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+}
+
+.nombre-usuario {
+  color: #F5F5F5;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.usuario-header,
+.insignia-rol,
+.insignia-administrador,
+.insignia-cliente {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .header-identidad {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .rol-header {
+    font-size: 11px;
+  }
+}
+
+/* AJUSTES DE COLOR DEL ENCABEZADO */
+
+.nombre-usuario {
+  color: #C62828;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.boton-cerrar-sesion {
+  background-color: #A51F1F;
+  border-color: #A51F1F;
+  color: #FFFFFF;
+}
+
+.boton-cerrar-sesion:hover {
+  background-color: #861919;
+  border-color: #861919;
+}
+
+/* BOTON CERRAR SESION SIN BORDE */
+
+.boton-cerrar-sesion {
+  background-color: #A51F1F;
+  border: none;
+  color: #FFFFFF;
+}
+
+.boton-cerrar-sesion:hover {
+  background-color: #861919;
+  border: none;
+}
+
+/* ELIMINAR COMPLETAMENTE EL BORDE DEL BOTON */
+
+.boton-cerrar-sesion,
+.boton-cerrar-sesion:hover,
+.boton-cerrar-sesion:focus,
+.boton-cerrar-sesion:focus-visible,
+.boton-cerrar-sesion:active {
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}

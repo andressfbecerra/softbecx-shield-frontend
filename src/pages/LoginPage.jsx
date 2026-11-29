@@ -1,37 +1,48 @@
-
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 import './Login.css'
 
 function LoginPage() {
   const [correo, setCorreo] = useState('')
   const [contrasena, setContrasena] = useState('')
-  const [recordarme, setRecordarme] = useState(false)
+  const [mostrarContrasena, setMostrarContrasena] = useState(false)
   const [mensaje, setMensaje] = useState('')
   const [tipoMensaje, setTipoMensaje] = useState('')
+  const [cargando, setCargando] = useState(false)
 
-  function iniciarSesion(evento) {
+  const { login } = useAuth()
+  const navigate = useNavigate()
+
+  async function iniciarSesion(evento) {
     evento.preventDefault()
 
     const correoLimpio = correo.trim()
 
-    if (correoLimpio === '' || contrasena === '') {
+    if (!correoLimpio || !contrasena) {
       setMensaje('Por favor, completa todos los campos.')
       setTipoMensaje('error')
       return
     }
 
-    if (contrasena.length < 8) {
-      setMensaje('La contraseña debe tener mínimo 8 caracteres.')
-      setTipoMensaje('error')
-      return
-    }
+    try {
+      setCargando(true)
+      setMensaje('')
+      setTipoMensaje('')
 
-    setMensaje('Validación completada. La autenticación real aún no está disponible.')
-    setTipoMensaje('exito')
-    setCorreo('')
-    setContrasena('')
-    setRecordarme(false)
+      await login(correoLimpio, contrasena)
+
+      navigate('/', { replace: true })
+    } catch (error) {
+      const mensajeError =
+        error.response?.data?.mensaje ||
+        'No fue posible iniciar sesión. Verifica tus credenciales o intenta nuevamente.'
+
+      setMensaje(mensajeError)
+      setTipoMensaje('error')
+    } finally {
+      setCargando(false)
+    }
   }
 
   return (
@@ -66,53 +77,104 @@ function LoginPage() {
                 setMensaje('')
                 setTipoMensaje('')
               }}
+              disabled={cargando}
               required
             />
           </div>
 
           <div className="campo-login">
             <label htmlFor="contrasena-login">Contraseña</label>
-            <input
-              type="password"
-              id="contrasena-login"
-              name="contrasena"
-              placeholder="Ingresa tu contraseña"
-              autoComplete="current-password"
-              minLength={8}
-              value={contrasena}
-              onChange={(evento) => {
-                setContrasena(evento.target.value)
-                setMensaje('')
-                setTipoMensaje('')
-              }}
-              required
-            />
+
+            <div className="campo-contrasena-login">
+              <input
+                type={mostrarContrasena ? 'text' : 'password'}
+                id="contrasena-login"
+                name="contrasena"
+                placeholder="Ingresa tu contraseña"
+                autoComplete="current-password"
+                value={contrasena}
+                onChange={(evento) => {
+                  setContrasena(evento.target.value)
+                  setMensaje('')
+                  setTipoMensaje('')
+                }}
+                disabled={cargando}
+                required
+              />
+
+              <button
+                type="button"
+                className="boton-ver-contrasena"
+                onClick={() => setMostrarContrasena(!mostrarContrasena)}
+                disabled={cargando}
+                aria-label={
+                  mostrarContrasena
+                    ? 'Ocultar contraseña'
+                    : 'Mostrar contraseña'
+                }
+                aria-pressed={mostrarContrasena}
+              >
+                {mostrarContrasena ? (
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                    />
+                    <path
+                      d="M9.9 5.2A10.8 10.8 0 0112 5c5.5 0 9 7 9 7a14 14 0 01-3.1 3.8M6.2 6.2C3.9 7.8 3 12 3 12s3.5 7 9 7c1.2 0 2.3-.3 3.3-.8"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                ) : (
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M2.5 12s3.5-7 9.5-7 9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinejoin="round"
+                    />
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="3"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    />
+                  </svg>
+                )}
+              </button>
+            </div>
           </div>
 
           <div className="opciones-login">
-            <label className="recordar-login">
-              <input
-                type="checkbox"
-                name="recordarme"
-                checked={recordarme}
-                onChange={(evento) => setRecordarme(evento.target.checked)}
-              />
-              <span>Recordarme</span>
-            </label>
+            <span></span>
 
             <Link to="/recuperar" className="enlace-login">
               ¿Olvidaste tu contraseña?
             </Link>
           </div>
 
-          <button type="submit" className="boton-login">
-            Iniciar sesión
+          <button
+            type="submit"
+            className="boton-login"
+            disabled={cargando}
+          >
+            {cargando ? 'Iniciando sesión...' : 'Iniciar sesión'}
           </button>
 
           {mensaje && (
             <p
               className={`mensaje-login ${tipoMensaje}`}
-              role="status"
+              role="alert"
               aria-live="polite"
             >
               {mensaje}
@@ -126,20 +188,10 @@ function LoginPage() {
           <span></span>
         </div>
 
-        <p className="registro-login">
-          ¿No tienes una cuenta?{' '}
-          <Link to="/registro" className="enlace-login">
-            Regístrate
-          </Link>
-        </p>
-
         <Link to="/" className="volver-login">
           Volver al inicio
         </Link>
 
-        <p className="nota-login">
-          Interfaz demostrativa. Autenticación no implementada.
-        </p>
       </section>
     </main>
   )

@@ -312,3 +312,51 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Campo de contrase�a con opci�n para mostrar u ocultar */
+.campo-contrasena-registro {
+    position: relative;
+    width: 100%;
+}
+
+.campo-contrasena-registro input {
+    padding-right: 55px;
+}
+
+.boton-ver-contrasena-registro {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 5px;
+    color: #000000;
+    background: transparent;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.boton-ver-contrasena-registro:hover {
+    color: #000000;
+    background: transparent;
+}
+
+.boton-ver-contrasena-registro svg {
+    width: 21px;
+    height: 21px;
+}
+
+.boton-ver-contrasena-registro:focus-visible {
+    outline: 2px solid #C62828;
+    outline-offset: 2px;
+}
+
+.boton-ver-contrasena-registro:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

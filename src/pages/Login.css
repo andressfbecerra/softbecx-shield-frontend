@@ -386,3 +386,55 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ========================================
+   MOSTRAR Y OCULTAR CONTRASEÑA
+======================================== */
+
+
+.campo-contrasena-login {
+    position: relative;
+    width: 100%;
+}
+
+.campo-contrasena-login input {
+    padding-right: 55px;
+}
+
+.boton-ver-contrasena {
+    position: absolute;
+    top: 50%;
+    right: 15px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 5px;
+    color: #000000;
+    background: transparent;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.boton-ver-contrasena:hover {
+    color: #000000;
+    background: transparent;
+}
+
+.boton-ver-contrasena svg {
+    width: 21px;
+    height: 21px;
+}
+
+.boton-ver-contrasena:focus-visible {
+    outline: 2px solid #C62828;
+    outline-offset: 2px;
+}
+
+.boton-ver-contrasena:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
